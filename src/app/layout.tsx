@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Instrument_Serif, Inter, JetBrains_Mono } from 'next/font/google';
+import Script from 'next/script';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import Providers from '@/components/Providers';
 import AppShell from '@/components/AppShell';
@@ -107,6 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <AppShell>{children}</AppShell>
         </Providers>
         {process.env.VERCEL ? <SpeedInsights /> : null}
+        <Script src="https://bestportfolio.in/badge.js" data-portfolio="b-venkata-sai-kartikeya" strategy="afterInteractive" />
       </body>
     </html>
   );
