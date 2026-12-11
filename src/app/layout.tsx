@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Instrument_Serif, Inter, JetBrains_Mono } from 'next/font/google';
+import Script from 'next/script';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import Providers from '@/components/Providers';
 import AppShell from '@/components/AppShell';
@@ -51,6 +52,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: SITE.title, description: SITE.description, images: ['/opengraph-image'] },
   icons: {
     icon: [
+      { url: '/favicon.ico' },
       { url: '/favicon-64.png?v=5', sizes: '64x64', type: 'image/png' },
       { url: '/icon-512.png?v=5', sizes: '512x512', type: 'image/png' },
     ],
@@ -106,6 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <AppShell>{children}</AppShell>
         </Providers>
         {process.env.VERCEL ? <SpeedInsights /> : null}
+        <Script src="https://bestportfolio.in/badge.js" data-portfolio="b-venkata-sai-kartikeya" strategy="afterInteractive" />
       </body>
     </html>
   );
